@@ -1,0 +1,24 @@
+﻿Local Here(
+	table1 = Open(
+		"$DOWNLOADS/archive (3)/Summary of watch_history grouped by user_id 2.jmp"
+	);
+	table1 << K Means Cluster(
+		Y(
+			:N Rows, :"Mean(watch_duration_minutes)"n, :"Mean(progress_percentage)"n,
+			:"Mean(completed_flag)"n, :"Mean(Download_Flag)"n
+		),
+		{Max Iterations( 200 ), Single Step( 0 ), Number of Clusters( 2 ),
+		K Means Cluster, Go},
+		{Max Iterations( 200 ), Single Step( 0 ), Number of Clusters( 3 ),
+		K Means Cluster, Go},
+		{Max Iterations( 200 ), Single Step( 0 ), Number of Clusters( 4 ),
+		K Means Cluster, Go},
+		{Max Iterations( 200 ), Single Step( 0 ), Number of Clusters( 5 ),
+		K Means Cluster, Go( Show Biplot Rays( [0, 0, 1] ), Biplot( 1 ) )},
+		{Max Iterations( 200 ), Single Step( 0 ), Number of Clusters( 6 ),
+		K Means Cluster, Go( Show Biplot Rays( [0, 0, 1] ), Biplot( 1 ) )},
+		{Max Iterations( 200 ), Single Step( 0 ), Number of Clusters( 7 ),
+		K Means Cluster, Go( Show Biplot Rays( [0, 0, 1] ), Biplot( 1 ) )},
+		SendToReport( Dispatch( {}, "Control Panel", OutlineBox, {Close( 1 )} ) )
+	);
+)
